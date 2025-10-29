@@ -14,7 +14,7 @@ export async function GET() {
     }
 
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-1.0-pro" });
 
     console.log("Testing Gemini API...");
     const result = await model.generateContent("Say 'Hello from Saarthi!' in one sentence.");

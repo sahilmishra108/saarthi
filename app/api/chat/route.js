@@ -51,7 +51,7 @@ If the user asks about something outside career guidance, politely redirect them
       fullPrompt = `${systemPrompt}\n\nRecent conversation:\n${historyText}\n\nUser: ${message}\nSaarthi:`;
     }
 
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-1.0-pro" });
 
     console.log("Generating response with Gemini...");
     const result = await model.generateContent(fullPrompt);
