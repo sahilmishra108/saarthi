@@ -48,7 +48,7 @@ Harnessing cutting-edge tools like **Gemini AI**, **Inngest**, and **NeonDB**, t
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/saarthi.git
+git clone https://github.com/sahilmishra108/saarthi.git
 cd saarthi
 ```
 ### 2. Install Dependencies
