@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { LogoMark } from "./logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -162,7 +163,8 @@ export default function Chatbot() {
       <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
         <Button
           onClick={() => setIsOpen(true)}
-          className="bg-gradient-to-r from-[--primary] to-[--accent] text-white hover:from-[--accent] hover:to-[--primary] shadow-lg hover:shadow-[0_0_20px_0_rgba(255,215,0,0.25)] transition-all duration-300 rounded-full w-12 h-12 sm:w-14 sm:h-14 border border-[--accent]/20"
+          aria-label="Open Vyora career assistant"
+          className="btn-brand rounded-full w-12 h-12 sm:w-14 sm:h-14 shadow-glow hover:scale-105"
         >
           <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6" />
         </Button>
@@ -172,15 +174,13 @@ export default function Chatbot() {
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
-      <Card className="w-[calc(100vw-2rem)] sm:w-80 md:w-96 h-[calc(100vh-8rem)] sm:h-[500px] bg-[--background]/95 backdrop-blur-xl border border-[--accent]/20 shadow-2xl">
+      <Card className="w-[calc(100vw-2rem)] sm:w-80 md:w-96 h-[calc(100vh-8rem)] sm:h-[520px] gap-0 py-0 overflow-hidden bg-popover/95 backdrop-blur-xl border border-border shadow-2xl rounded-2xl">
         {/* Header */}
-        <div className="bg-gradient-to-r from-[--primary] via-[--primary]/90 to-[--accent] text-white p-3 sm:p-4 rounded-t-lg flex items-center justify-between border-b border-[--accent]/20">
+        <div className="bg-brand text-white p-3 sm:p-4 flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <div className="bg-white/10 p-1.5 rounded-lg">
-              <Bot className="h-3 w-3 sm:h-4 sm:w-4" />
-            </div>
+            <LogoMark className="h-8 w-8 ring-1 ring-white/30 rounded-[10px]" />
             <div>
-              <span className="font-bold text-base sm:text-lg gradient-title">{t("header.brand")}</span>
+              <span className="font-display font-bold text-base sm:text-lg text-white">{t("header.brand")}</span>
               <p className="text-xs text-white/80">AI Career Coach</p>
             </div>
           </div>
@@ -207,7 +207,7 @@ export default function Chatbot() {
         {!isMinimized && (
           <>
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4 h-[calc(100vh-12rem)] sm:h-[350px] bg-gradient-to-b from-[--background]/50 to-[--background]/30">
+            <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4 h-[calc(100vh-12rem)] sm:h-[350px] bg-gradient-to-b from-background/50 to-background/30">
               {messages.map((message) => (
                 <div
                   key={message.id}
@@ -216,14 +216,14 @@ export default function Chatbot() {
                   <div
                     className={`max-w-[85%] sm:max-w-[80%] rounded-lg p-2 sm:p-3 shadow-sm border ${
                       message.role === "user"
-                        ? "bg-gradient-to-r from-[--accent] to-[--accent]/90 text-[--primary] border-[--accent]/30"
-                        : "bg-[--card] text-[--card-foreground] border-[--accent]/10"
+                        ? "bg-primary text-white border-primary/40"
+                        : "bg-card text-card-foreground border-border"
                     }`}
                   >
                     <div className="flex items-start space-x-2">
                       {message.role === "assistant" && (
-                        <div className="bg-[--accent]/20 p-1 rounded-full flex-shrink-0">
-                          <Bot className="h-3 w-3 text-[--accent]" />
+                        <div className="bg-highlight/20 p-1 rounded-full flex-shrink-0">
+                          <Bot className="h-3 w-3 text-highlight" />
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
@@ -236,8 +236,8 @@ export default function Chatbot() {
                         </p>
                       </div>
                       {message.role === "user" && (
-                        <div className="bg-[--primary]/20 p-1 rounded-full flex-shrink-0">
-                          <User className="h-3 w-3 text-[--primary]" />
+                        <div className="bg-white/20 p-1 rounded-full flex-shrink-0">
+                          <User className="h-3 w-3 text-white" />
                         </div>
                       )}
                     </div>
@@ -247,12 +247,12 @@ export default function Chatbot() {
               
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-[--card] text-[--card-foreground] rounded-lg p-2 sm:p-3 max-w-[85%] sm:max-w-[80%] border border-[--accent]/10 shadow-sm">
+                  <div className="bg-card text-card-foreground rounded-lg p-2 sm:p-3 max-w-[85%] sm:max-w-[80%] border border-highlight/10 shadow-sm">
                     <div className="flex items-center space-x-2">
-                      <div className="bg-[--accent]/20 p-1 rounded-full">
-                        <Bot className="h-3 w-3 text-[--accent]" />
+                      <div className="bg-highlight/20 p-1 rounded-full">
+                        <Bot className="h-3 w-3 text-highlight" />
                       </div>
-                      <Loader2 className="h-3 w-3 sm:h-4 sm:w-4 animate-spin text-[--accent]" />
+                      <Loader2 className="h-3 w-3 sm:h-4 sm:w-4 animate-spin text-highlight" />
                       <span className="text-xs sm:text-sm">{t("chatbot.typing")}</span>
                     </div>
                   </div>
@@ -264,8 +264,8 @@ export default function Chatbot() {
 
             {/* Quick Questions */}
             {messages.length === 1 && (
-              <div className="px-3 sm:px-4 pb-2 bg-gradient-to-r from-[--background]/30 to-[--background]/10 border-t border-[--accent]/10">
-                <p className="text-xs text-[--muted-foreground] mb-2 font-medium">{t("chatbot.quickQuestions")}</p>
+              <div className="px-3 sm:px-4 pb-2 bg-gradient-to-r from-background/30 to-background/10 border-t border-highlight/10">
+                <p className="text-xs text-muted-foreground mb-2 font-medium">{t("chatbot.quickQuestions")}</p>
                 <div className="flex flex-wrap gap-1">
                   {quickQuestions.map((question, index) => (
                     <Button
@@ -273,7 +273,7 @@ export default function Chatbot() {
                       variant="outline"
                       size="sm"
                       onClick={() => setInputMessage(question)}
-                      className="text-xs h-6 px-2 border-[--accent]/20 text-[--foreground] hover:bg-[--accent]/10 hover:border-[--accent]/40 transition-all duration-200"
+                      className="text-xs h-7 px-2.5 rounded-full border-border text-foreground hover:bg-highlight/10 hover:border-highlight/40 transition-all duration-200"
                     >
                       {question}
                     </Button>
@@ -283,7 +283,7 @@ export default function Chatbot() {
             )}
 
             {/* Input */}
-            <div className="p-3 sm:p-4 border-t border-[--accent]/10 bg-gradient-to-r from-[--background]/50 to-[--background]/30">
+            <div className="p-3 sm:p-4 border-t border-highlight/10 bg-gradient-to-r from-background/50 to-background/30">
               <div className="flex space-x-2">
                 <Input
                   ref={inputRef}
@@ -291,13 +291,14 @@ export default function Chatbot() {
                   onChange={(e) => setInputMessage(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder={t("chatbot.placeholder")}
-                  className="flex-1 bg-[--card] border-[--accent]/20 text-[--foreground] placeholder:text-[--muted-foreground] focus:border-[--accent]/40 focus:ring-[--accent]/20 text-xs sm:text-sm"
+                  className="flex-1 bg-card border-highlight/20 text-foreground placeholder:text-muted-foreground focus:border-highlight/40 focus:ring-highlight/20 text-xs sm:text-sm"
                   disabled={isLoading}
                 />
                 <Button
                   onClick={handleSendMessage}
                   disabled={!inputMessage.trim() || isLoading}
-                  className="bg-gradient-to-r from-[--accent] to-[--accent]/90 text-[--primary] hover:from-[--accent]/90 hover:to-[--accent] shadow-sm hover:shadow-[0_0_10px_0_rgba(255,215,0,0.3)] transition-all duration-200 h-9 sm:h-10 w-9 sm:w-10 p-0"
+                  aria-label="Send message"
+                  className="btn-brand h-9 sm:h-10 w-9 sm:w-10 p-0 rounded-xl"
                 >
                   {isLoading ? (
                     <Loader2 className="h-3 w-3 sm:h-4 sm:w-4 animate-spin" />
@@ -313,7 +314,7 @@ export default function Chatbot() {
                   variant="ghost"
                   size="sm"
                   onClick={clearChat}
-                  className="text-xs text-[--muted-foreground] hover:text-[--foreground] mt-2 h-6 hover:bg-[--accent]/10 transition-all duration-200"
+                  className="text-xs text-muted-foreground hover:text-foreground mt-2 h-6 hover:bg-highlight/10 transition-all duration-200"
                 >
                   {t("chatbot.clearChat")}
                 </Button>

@@ -239,14 +239,14 @@ export default function ResumeBuilder({ initialContent }) {
   };
 
   return (
-    <div data-color-mode="light" className="space-y-4">
+    <div data-color-mode="dark" className="space-y-4">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-2">
-        <h1 className="font-bold gradient-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
-          Resume Builder
-        </h1>
+        <p className="text-sm text-muted-foreground max-w-md">
+          Fill in the form or edit the markdown directly, then save or export a polished PDF.
+        </p>
         <div className="flex flex-col sm:flex-row gap-2 sm:space-x-2 w-full sm:w-auto">
           <Button
-            variant="destructive"
+            variant="outline"
             onClick={handleSubmit(onSubmit)}
             disabled={isSaving}
             className="w-full sm:w-auto"
@@ -263,7 +263,7 @@ export default function ResumeBuilder({ initialContent }) {
               </>
             )}
           </Button>
-          <Button onClick={generatePDF} disabled={isGenerating} className="w-full sm:w-auto">
+          <Button onClick={generatePDF} disabled={isGenerating} className="btn-brand w-full sm:w-auto">
             {isGenerating ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -301,7 +301,7 @@ export default function ResumeBuilder({ initialContent }) {
                     error={errors.contactInfo?.email}
                   />
                   {errors.contactInfo?.email && (
-                    <p className="text-sm text-red-500">
+                    <p className="text-sm text-destructive">
                       {errors.contactInfo.email.message}
                     </p>
                   )}
@@ -314,7 +314,7 @@ export default function ResumeBuilder({ initialContent }) {
                     placeholder="+1 234 567 8900"
                   />
                   {errors.contactInfo?.mobile && (
-                    <p className="text-sm text-red-500">
+                    <p className="text-sm text-destructive">
                       {errors.contactInfo.mobile.message}
                     </p>
                   )}
@@ -327,7 +327,7 @@ export default function ResumeBuilder({ initialContent }) {
                     placeholder="https://linkedin.com/in/your-profile"
                   />
                   {errors.contactInfo?.linkedin && (
-                    <p className="text-sm text-red-500">
+                    <p className="text-sm text-destructive">
                       {errors.contactInfo.linkedin.message}
                     </p>
                   )}
@@ -342,7 +342,7 @@ export default function ResumeBuilder({ initialContent }) {
                     placeholder="https://twitter.com/your-handle"
                   />
                   {errors.contactInfo?.twitter && (
-                    <p className="text-sm text-red-500">
+                    <p className="text-sm text-destructive">
                       {errors.contactInfo.twitter.message}
                     </p>
                   )}
@@ -366,7 +366,7 @@ export default function ResumeBuilder({ initialContent }) {
                 )}
               />
               {errors.summary && (
-                <p className="text-sm text-red-500">{errors.summary.message}</p>
+                <p className="text-sm text-destructive">{errors.summary.message}</p>
               )}
             </div>
 
@@ -386,7 +386,7 @@ export default function ResumeBuilder({ initialContent }) {
                 )}
               />
               {errors.skills && (
-                <p className="text-sm text-red-500">{errors.skills.message}</p>
+                <p className="text-sm text-destructive">{errors.skills.message}</p>
               )}
             </div>
 
@@ -405,7 +405,7 @@ export default function ResumeBuilder({ initialContent }) {
                 )}
               />
               {errors.experience && (
-                <p className="text-sm text-red-500">
+                <p className="text-sm text-destructive">
                   {errors.experience.message}
                 </p>
               )}
@@ -426,7 +426,7 @@ export default function ResumeBuilder({ initialContent }) {
                 )}
               />
               {errors.education && (
-                <p className="text-sm text-red-500">
+                <p className="text-sm text-destructive">
                   {errors.education.message}
                 </p>
               )}
@@ -447,7 +447,7 @@ export default function ResumeBuilder({ initialContent }) {
                 )}
               />
               {errors.projects && (
-                <p className="text-sm text-red-500">
+                <p className="text-sm text-destructive">
                   {errors.projects.message}
                 </p>
               )}
@@ -480,7 +480,7 @@ export default function ResumeBuilder({ initialContent }) {
           )}
 
           {activeTab === "preview" && resumeMode !== "preview" && (
-            <div className="flex p-3 gap-2 items-center border-2 border-yellow-600 text-yellow-600 rounded mb-2">
+            <div className="flex p-3 gap-2 items-center border border-warning/50 bg-warning/10 text-warning rounded-xl mb-2">
               <AlertTriangle className="h-5 w-5" />
               <span className="text-sm">
                 You will lose editied markdown if you update the form data.
@@ -541,7 +541,7 @@ export default function ResumeBuilder({ initialContent }) {
                 <h3 className="text-lg font-medium">Suggested Keywords to Add</h3>
                 <div className="flex flex-wrap gap-2">
                   {keywordSuggestions.map((keyword, index) => (
-                    <div key={index} className="flex items-center gap-2 bg-blue-50 px-3 py-1 rounded-full">
+                    <div key={index} className="flex items-center gap-2 bg-primary/15 text-foreground ring-1 ring-primary/30 px-3 py-1 rounded-full">
                       <span className="text-sm font-medium">{keyword}</span>
                       <button
                         onClick={() => setKeywordSuggestions(prev => prev.filter((_, i) => i !== index))}

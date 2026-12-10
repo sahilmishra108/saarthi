@@ -9,6 +9,7 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
+  Legend,
 } from "recharts";
 import {
   BriefcaseIcon,
@@ -59,26 +60,26 @@ const DashboardView = ({ insights }) => {
   const getDemandLevelColor = (level) => {
     switch (level.toLowerCase()) {
       case "high":
-        return "bg-green-500";
+        return "bg-success";
       case "medium":
-        return "bg-yellow-500";
+        return "bg-warning";
       case "low":
-        return "bg-red-500";
+        return "bg-destructive";
       default:
-        return "bg-gray-500";
+        return "bg-muted-foreground";
     }
   };
 
   const getMarketOutlookInfo = (outlook) => {
     switch (outlook.toLowerCase()) {
       case "positive":
-        return { icon: TrendingUp, color: "text-green-500" };
+        return { icon: TrendingUp, color: "text-success" };
       case "neutral":
-        return { icon: LineChart, color: "text-yellow-500" };
+        return { icon: LineChart, color: "text-highlight" };
       case "negative":
-        return { icon: TrendingDown, color: "text-red-500" };
+        return { icon: TrendingDown, color: "text-destructive" };
       default:
-        return { icon: LineChart, color: "text-gray-500" };
+        return { icon: LineChart, color: "text-muted-foreground" };
     }
   };
 
@@ -195,14 +196,15 @@ const DashboardView = ({ insights }) => {
           <div className="h-[200px] sm:h-[250px] md:h-[300px] lg:h-[350px] xl:h-[400px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={salaryData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" fontSize={12} />
-                <YAxis fontSize={12} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#252840" vertical={false} />
+                <XAxis dataKey="name" fontSize={12} stroke="#9b9eb8" tickLine={false} axisLine={{ stroke: "#252840" }} />
+                <YAxis fontSize={12} stroke="#9b9eb8" tickLine={false} axisLine={false} />
                 <Tooltip
+                  cursor={{ fill: "rgba(139,116,255,0.08)" }}
                   content={({ active, payload, label }) => {
                     if (active && payload && payload.length) {
                       return (
-                        <div className="bg-background border rounded-lg p-2 shadow-md">
+                        <div className="bg-popover border border-border rounded-xl p-3 shadow-xl">
                           <p className="font-medium text-sm">{label}</p>
                           {payload.map((item) => (
                             <p key={item.name} className="text-xs">
@@ -215,9 +217,10 @@ const DashboardView = ({ insights }) => {
                     return null;
                   }}
                 />
-                <Bar dataKey="min" fill="#94a3b8" name="Min Salary (K)" />
-                <Bar dataKey="median" fill="#64748b" name="Median Salary (K)" />
-                <Bar dataKey="max" fill="#475569" name="Max Salary (K)" />
+                <Legend iconType="circle" wrapperStyle={{ fontSize: 12, color: "#9b9eb8", paddingTop: 8 }} />
+                <Bar dataKey="min" fill="#3b3f63" radius={[6, 6, 0, 0]} name="Min Salary (K)" />
+                <Bar dataKey="median" fill="#8b74ff" radius={[6, 6, 0, 0]} name="Median Salary (K)" />
+                <Bar dataKey="max" fill="#2dd4bf" radius={[6, 6, 0, 0]} name="Max Salary (K)" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -237,7 +240,7 @@ const DashboardView = ({ insights }) => {
             <ul className="space-y-2 sm:space-y-3 lg:space-y-4">
               {insights.keyTrends.map((trend, index) => (
                 <li key={index} className="flex items-start space-x-2">
-                  <div className="h-2 w-2 mt-2 rounded-full bg-primary flex-shrink-0" />
+                  <div className="h-2 w-2 mt-2 rounded-full bg-highlight flex-shrink-0" />
                   <span className="text-xs sm:text-sm lg:text-base">{trend}</span>
                 </li>
               ))}
@@ -253,7 +256,7 @@ const DashboardView = ({ insights }) => {
           <CardContent>
             <div className="flex flex-wrap gap-2">
               {insights.recommendedSkills.map((skill) => (
-                <Badge key={skill} variant="outline" className="text-xs">
+                <Badge key={skill} variant="outline" className="text-xs border-primary/40 bg-primary/10 text-brand-soft px-2.5 py-1">
                   {skill}
                 </Badge>
               ))}

@@ -221,10 +221,10 @@ export default function KeywordSuggestions({ resumeContent, onKeywordAdd }) {
 
   const getPriorityColor = (priority) => {
     switch (priority) {
-      case 'high': return 'bg-red-100 text-red-800 border-red-200';
-      case 'medium': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'low': return 'bg-green-100 text-green-800 border-green-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'high': return 'bg-destructive/15 text-[#ff8a9b] border-destructive/40';
+      case 'medium': return 'bg-warning/15 text-warning border-warning/40';
+      case 'low': return 'bg-success/15 text-success border-success/40';
+      default: return 'bg-muted text-muted-foreground border-border';
     }
   };
 
@@ -276,7 +276,7 @@ export default function KeywordSuggestions({ resumeContent, onKeywordAdd }) {
             </div>
           ) : (
             filteredKeywords.map((keyword, index) => (
-              <div key={index} className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50">
+              <div key={index} className="flex items-center justify-between p-3 border rounded-lg hover:bg-accent">
                 <div className="flex items-center gap-3">
                   {getCategoryIcon(keyword.category)}
                   <div>
@@ -313,10 +313,10 @@ export default function KeywordSuggestions({ resumeContent, onKeywordAdd }) {
               Showing {filteredKeywords.length} of {suggestedKeywords.length} suggestions
             </div>
             <div className="flex gap-2 mt-2">
-              <Badge variant="outline" className="bg-red-100 text-red-800 border-red-200">
+              <Badge variant="outline" className="bg-destructive/15 text-[#ff8a9b] border-destructive/40">
                 {suggestedKeywords.filter(k => k.priority === 'high').length} High Priority
               </Badge>
-              <Badge variant="outline" className="bg-yellow-100 text-yellow-800 border-yellow-200">
+              <Badge variant="outline" className="bg-warning/15 text-warning border-warning/40">
                 {suggestedKeywords.filter(k => k.priority === 'medium').length} Medium Priority
               </Badge>
             </div>
