@@ -1,206 +1,180 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "./ui/button";
 import {
   PenBox,
   LayoutDashboard,
   FileText,
   GraduationCap,
-  ChevronDown,
-  StarsIcon,
   Briefcase,
-  BarChart3,
   Menu,
-  X,
+  ArrowRight,
 } from "lucide-react";
-import Link from "next/link";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import LanguageSwitcher from "./language-switcher";
+import Logo from "./logo";
 import { useTranslation } from "@/hooks/useTranslation";
+import { cn } from "@/lib/utils";
+
+const userButtonAppearance = {
+  elements: {
+    avatarBox: "w-9 h-9 ring-2 ring-primary/40",
+    userButtonPopoverCard: "shadow-xl",
+  },
+};
 
 const Header = () => {
   const { t } = useTranslation();
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
-  const navigationItems = [
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const appNav = [
+    { href: "/dashboard", icon: LayoutDashboard, label: t("header.industryInsights") },
     { href: "/resume", icon: FileText, label: t("header.buildResume") },
     { href: "/ai-cover-letter", icon: PenBox, label: t("header.coverLetter") },
     { href: "/interview", icon: GraduationCap, label: t("header.interviewPrep") },
     { href: "/job-tracker", icon: Briefcase, label: t("header.jobTracker") },
-    { href: "/analytics", icon: BarChart3, label: t("header.analytics") },
   ];
 
+  const siteNav = [
+    { href: "/#features", label: "Features" },
+    { href: "/#how-it-works", label: "How it works" },
+    { href: "/#testimonials", label: "Stories" },
+    { href: "/#faq", label: "FAQ" },
+  ];
+
+  const isActive = (href) => pathname === href || pathname?.startsWith(`${href}/`);
+
   return (
-    <header className="fixed top-0 w-full border-b bg-background/80 backdrop-blur-md z-50 supports-[backdrop-filter]:bg-background/60">
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <Link href="/">
-          <div className="flex items-center">
-            <span className="text-lg sm:text-xl md:text-2xl font-bold text-[--primary] hover:text-[--accent] transition-colors duration-300">
-              SAARTHI
-            </span>
-          </div>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors",
+        scrolled
+          ? "border-border/80 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/65"
+          : "border-transparent bg-background/40 backdrop-blur-md"
+      )}
+    >
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link href="/" aria-label="Vyora home" className="rounded-lg">
+          <Logo />
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center space-x-4">
-          <LanguageSwitcher />
+        {/* Desktop navigation */}
+        <div className="hidden lg:flex items-center gap-1">
           <SignedIn>
-            <Link href="/dashboard">
-              <Button variant="outline" className="inline-flex items-center gap-2">
-                <LayoutDashboard className="h-4 w-4" />
-                <span className="hidden xl:inline">{t("header.industryInsights")}</span>
-                <span className="xl:hidden">Dashboard</span>
-              </Button>
-            </Link>
+            {appNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium",
+                  isActive(item.href)
+                    ? "bg-primary/15 text-foreground ring-1 ring-primary/40"
+                    : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                )}
+              >
+                <item.icon className={cn("h-4 w-4", isActive(item.href) && "text-brand-soft")} />
+                {item.label}
+              </Link>
+            ))}
+          </SignedIn>
+          <SignedOut>
+            {siteNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </SignedOut>
+        </div>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button className="flex items-center gap-2">
-                  <StarsIcon className="h-4 w-4" />
-                  <span className="hidden xl:inline">{t("header.growthTools")}</span>
-                  <span className="xl:hidden">Tools</span>
-                  <ChevronDown className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48">
-                {navigationItems.map((item) => (
-                  <DropdownMenuItem key={item.href} asChild>
-                    <Link href={item.href} className="flex items-center gap-2">
-                      <item.icon className="h-4 w-4" />
+        <div className="flex items-center gap-2 sm:gap-3">
+          <LanguageSwitcher />
+
+          <SignedOut>
+            <SignInButton>
+              <Button variant="ghost" size="sm" className="hidden sm:inline-flex text-muted-foreground hover:text-foreground">
+                {t("header.signIn")}
+              </Button>
+            </SignInButton>
+            <SignInButton>
+              <Button size="sm" className="btn-brand rounded-full px-4">
+                {t("home.hero.cta")} <ArrowRight className="h-4 w-4" />
+              </Button>
+            </SignInButton>
+          </SignedOut>
+
+          <SignedIn>
+            <UserButton appearance={userButtonAppearance} afterSignOutUrl="/" />
+          </SignedIn>
+
+          {/* Mobile / tablet menu */}
+          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+                <Menu className="h-5 w-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[290px] sm:w-[340px] border-l border-border bg-popover/95 backdrop-blur-xl">
+              <SheetHeader className="border-b border-border pb-4">
+                <SheetTitle className="text-left">
+                  <Logo />
+                </SheetTitle>
+              </SheetHeader>
+              <div className="mt-2 space-y-1 px-2">
+                <SignedIn>
+                  {appNav.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={cn(
+                        "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium",
+                        isActive(item.href)
+                          ? "bg-primary/15 text-foreground"
+                          : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                      )}
+                    >
+                      <item.icon className="h-4 w-4 text-brand-soft" />
                       {item.label}
                     </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </SignedIn>
-
-          <SignedOut>
-            <SignInButton>
-              <Button variant="outline">{t("header.signIn")}</Button>
-            </SignInButton>
-          </SignedOut>
-
-          <SignedIn>
-            <UserButton
-              appearance={{
-                elements: {
-                  avatarBox: "w-10 h-10",
-                  userButtonPopoverCard: "shadow-xl",
-                  userPreviewMainIdentifier: "font-semibold",
-                },
-              }}
-              afterSignOutUrl="/"
-            />
-          </SignedIn>
-        </div>
-
-        {/* Tablet Navigation */}
-        <div className="hidden md:flex lg:hidden items-center space-x-3">
-          <LanguageSwitcher />
-          <SignedIn>
-            <Link href="/dashboard">
-              <Button variant="outline" size="sm" className="inline-flex items-center gap-2">
-                <LayoutDashboard className="h-4 w-4" />
-                <span>Dashboard</span>
-              </Button>
-            </Link>
-          </SignedIn>
-
-          <SignedOut>
-            <SignInButton>
-              <Button variant="outline" size="sm">{t("header.signIn")}</Button>
-            </SignInButton>
-          </SignedOut>
-
-          <SignedIn>
-            <UserButton
-              appearance={{
-                elements: {
-                  avatarBox: "w-8 h-8",
-                  userButtonPopoverCard: "shadow-xl",
-                  userPreviewMainIdentifier: "font-semibold",
-                },
-              }}
-              afterSignOutUrl="/"
-            />
-          </SignedIn>
-        </div>
-
-        {/* Mobile Navigation */}
-        <div className="md:hidden flex items-center space-x-2">
-          <LanguageSwitcher />
-          <SignedIn>
-            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" className="w-10 h-10 p-0">
-                  <Menu className="h-5 w-5" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-[280px] sm:w-[320px] bg-background/95 backdrop-blur-xl border-l border-[--accent]/20">
-                <SheetHeader className="border-b border-[--accent]/10 pb-4">
-                  <SheetTitle className="text-left text-lg font-bold text-[--primary]">Menu</SheetTitle>
-                </SheetHeader>
-                <div className="mt-6 space-y-2">
-                  <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)}>
-                    <Button variant="ghost" className="w-full justify-start gap-3 h-12 text-left hover:bg-[--accent]/10">
-                      <LayoutDashboard className="h-4 w-4 text-[--accent]" />
-                      <span className="font-medium">{t("header.industryInsights")}</span>
-                    </Button>
-                  </Link>
-                  
-                  <div className="border-t border-[--accent]/10 pt-4 mt-4">
-                    <h3 className="text-sm font-medium text-[--muted-foreground] mb-3 px-3">
-                      {t("header.growthTools")}
-                    </h3>
-                    <div className="space-y-1">
-                      {navigationItems.map((item) => (
-                        <Link key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)}>
-                          <Button variant="ghost" className="w-full justify-start gap-3 h-12 text-left hover:bg-[--accent]/10">
-                            <item.icon className="h-4 w-4 text-[--accent]" />
-                            <span className="font-medium">{item.label}</span>
-                          </Button>
-                        </Link>
-                      ))}
-                    </div>
+                  ))}
+                </SignedIn>
+                <SignedOut>
+                  {siteNav.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center rounded-xl px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                  <div className="pt-3">
+                    <SignInButton>
+                      <Button className="btn-brand w-full rounded-full">{t("header.signIn")}</Button>
+                    </SignInButton>
                   </div>
-                </div>
-              </SheetContent>
-            </Sheet>
-          </SignedIn>
-
-          <SignedOut>
-            <SignInButton>
-              <Button variant="outline" size="sm">{t("header.signIn")}</Button>
-            </SignInButton>
-          </SignedOut>
-
-          <SignedIn>
-            <UserButton
-              appearance={{
-                elements: {
-                  avatarBox: "w-8 h-8",
-                  userButtonPopoverCard: "shadow-xl",
-                  userPreviewMainIdentifier: "font-semibold",
-                },
-              }}
-              afterSignOutUrl="/"
-            />
-          </SignedIn>
+                </SignedOut>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </nav>
     </header>

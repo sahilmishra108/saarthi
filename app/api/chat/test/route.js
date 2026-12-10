@@ -17,7 +17,7 @@ export async function GET() {
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
     console.log("Testing Gemini API...");
-    const result = await model.generateContent("Say 'Hello from Saarthi!' in one sentence.");
+    const result = await model.generateContent("Say 'Hello from Vyora!' in one sentence.");
     const response = await result.response;
     const text = response.text();
     console.log("Test response:", text);

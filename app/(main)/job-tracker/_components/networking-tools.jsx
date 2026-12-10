@@ -129,60 +129,60 @@ Best regards,
   return (
     <div className="space-y-6">
       {/* Cold Email Generator */}
-      <Card className="backdrop-blur-xl bg-gradient-to-br from-[--background]/80 to-[--card]/90 border border-[--primary]/20 shadow-xl">
+      <Card className="backdrop-blur-xl bg-gradient-to-br from-background/80 to-card/90 border border-primary/20 shadow-xl">
         <CardHeader>
-          <CardTitle className="text-[--foreground] flex items-center gap-2">
-            <Mail className="w-6 h-6 text-[--accent]" />
+          <CardTitle className="text-foreground flex items-center gap-2">
+            <Mail className="w-6 h-6 text-highlight" />
             Cold Email Generator
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[--muted-foreground] mb-2">Recipient Name</label>
+              <label className="block text-sm font-medium text-muted-foreground mb-2">Recipient Name</label>
               <Input
                 value={emailForm.recipientName}
                 onChange={(e) => setEmailForm({...emailForm, recipientName: e.target.value})}
                 placeholder="Hiring Manager's name"
-                className="bg-[--background]/50 border-[--primary]/20 text-[--foreground]"
+                className="bg-background/50 border-primary/20 text-foreground"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[--muted-foreground] mb-2">Recipient Title</label>
+              <label className="block text-sm font-medium text-muted-foreground mb-2">Recipient Title</label>
               <Input
                 value={emailForm.recipientTitle}
                 onChange={(e) => setEmailForm({...emailForm, recipientTitle: e.target.value})}
                 placeholder="HR Manager, Recruiter, etc."
-                className="bg-[--background]/50 border-[--primary]/20 text-[--foreground]"
+                className="bg-background/50 border-primary/20 text-foreground"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[--muted-foreground] mb-2">Company Name</label>
+              <label className="block text-sm font-medium text-muted-foreground mb-2">Company Name</label>
               <Input
                 value={emailForm.companyName}
                 onChange={(e) => setEmailForm({...emailForm, companyName: e.target.value})}
                 placeholder="Company name"
-                className="bg-[--background]/50 border-[--primary]/20 text-[--foreground]"
+                className="bg-background/50 border-primary/20 text-foreground"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[--muted-foreground] mb-2">Position</label>
+              <label className="block text-sm font-medium text-muted-foreground mb-2">Position</label>
               <Input
                 value={emailForm.position}
                 onChange={(e) => setEmailForm({...emailForm, position: e.target.value})}
                 placeholder="Job title"
-                className="bg-[--background]/50 border-[--primary]/20 text-[--foreground]"
+                className="bg-background/50 border-primary/20 text-foreground"
               />
             </div>
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-[--muted-foreground] mb-2">Personal Note (Optional)</label>
+            <label className="block text-sm font-medium text-muted-foreground mb-2">Personal Note (Optional)</label>
             <Textarea
               value={emailForm.personalNote}
               onChange={(e) => setEmailForm({...emailForm, personalNote: e.target.value})}
               placeholder="Add a personal touch or specific reason for interest..."
-              className="bg-[--background]/50 border-[--primary]/20 text-[--foreground]"
+              className="bg-background/50 border-primary/20 text-foreground"
               rows={3}
             />
           </div>
@@ -190,7 +190,7 @@ Best regards,
           <Button 
             onClick={generateColdEmail}
             disabled={isGenerating}
-            className="bg-[--accent] text-[--primary] hover:bg-[--primary-foreground] w-full"
+            className="btn-brand w-full"
           >
             {isGenerating ? (
               <>
@@ -207,9 +207,9 @@ Best regards,
 
           {/* Generated Email */}
           {generatedEmail && (
-            <div className="mt-6 p-4 bg-gradient-to-r from-[--accent]/10 to-[--primary]/10 border border-[--accent]/20 rounded-lg">
+            <div className="mt-6 p-4 bg-gradient-to-r from-highlight/10 to-primary/10 border border-highlight/20 rounded-lg">
               <div className="flex items-center justify-between mb-3">
-                <h4 className="font-medium text-[--foreground]">Generated Email</h4>
+                <h4 className="font-medium text-foreground">Generated Email</h4>
                 <div className="flex gap-2">
                   <Button
                     size="sm"
@@ -231,8 +231,8 @@ Best regards,
                   </Button>
                 </div>
               </div>
-              <div className="bg-[--background]/50 p-3 rounded border border-[--primary]/20">
-                <pre className="text-sm text-[--foreground] whitespace-pre-wrap font-sans">{generatedEmail}</pre>
+              <div className="bg-background/50 p-3 rounded border border-primary/20">
+                <pre className="text-sm text-foreground whitespace-pre-wrap font-sans">{generatedEmail}</pre>
               </div>
             </div>
           )}
@@ -240,9 +240,9 @@ Best regards,
       </Card>
 
       {/* LinkedIn Message Generator */}
-      <Card className="backdrop-blur-xl bg-gradient-to-br from-[--background]/80 to-[--card]/90 border border-[--primary]/20 shadow-xl">
+      <Card className="backdrop-blur-xl bg-gradient-to-br from-background/80 to-card/90 border border-primary/20 shadow-xl">
         <CardHeader>
-          <CardTitle className="text-[--foreground] flex items-center gap-2">
+          <CardTitle className="text-foreground flex items-center gap-2">
             <Linkedin className="w-6 h-6 text-[#0077B5]" />
             LinkedIn Message Generator
           </CardTitle>
@@ -250,50 +250,50 @@ Best regards,
         <CardContent className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[--muted-foreground] mb-2">Recipient Name</label>
+              <label className="block text-sm font-medium text-muted-foreground mb-2">Recipient Name</label>
               <Input
                 value={linkedinForm.recipientName}
                 onChange={(e) => setLinkedinForm({...linkedinForm, recipientName: e.target.value})}
                 placeholder="LinkedIn contact's name"
-                className="bg-[--background]/50 border-[--primary]/20 text-[--foreground]"
+                className="bg-background/50 border-primary/20 text-foreground"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[--muted-foreground] mb-2">Recipient Title</label>
+              <label className="block text-sm font-medium text-muted-foreground mb-2">Recipient Title</label>
               <Input
                 value={linkedinForm.recipientTitle}
                 onChange={(e) => setLinkedinForm({...linkedinForm, recipientTitle: e.target.value})}
                 placeholder="HR Manager, Recruiter, etc."
-                className="bg-[--background]/50 border-[--primary]/20 text-[--foreground]"
+                className="bg-background/50 border-primary/20 text-foreground"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[--muted-foreground] mb-2">Company Name</label>
+              <label className="block text-sm font-medium text-muted-foreground mb-2">Company Name</label>
               <Input
                 value={linkedinForm.companyName}
                 onChange={(e) => setLinkedinForm({...linkedinForm, companyName: e.target.value})}
                 placeholder="Company name"
-                className="bg-[--background]/50 border-[--primary]/20 text-[--foreground]"
+                className="bg-background/50 border-primary/20 text-foreground"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[--muted-foreground] mb-2">Position</label>
+              <label className="block text-sm font-medium text-muted-foreground mb-2">Position</label>
               <Input
                 value={linkedinForm.position}
                 onChange={(e) => setLinkedinForm({...linkedinForm, position: e.target.value})}
                 placeholder="Job title"
-                className="bg-[--background]/50 border-[--primary]/20 text-[--foreground]"
+                className="bg-background/50 border-primary/20 text-foreground"
               />
             </div>
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-[--muted-foreground] mb-2">Connection Note (Optional)</label>
+            <label className="block text-sm font-medium text-muted-foreground mb-2">Connection Note (Optional)</label>
             <Textarea
               value={linkedinForm.connectionNote}
               onChange={(e) => setLinkedinForm({...linkedinForm, connectionNote: e.target.value})}
               placeholder="Add a personal connection or specific reason..."
-              className="bg-[--background]/50 border-[--primary]/20 text-[--foreground]"
+              className="bg-background/50 border-primary/20 text-foreground"
               rows={3}
             />
           </div>
@@ -318,9 +318,9 @@ Best regards,
 
           {/* Generated LinkedIn Message */}
           {generatedLinkedinMessage && (
-            <div className="mt-6 p-4 bg-gradient-to-r from-[#0077B5]/10 to-[--primary]/10 border border-[#0077B5]/20 rounded-lg">
+            <div className="mt-6 p-4 bg-gradient-to-r from-[#0077B5]/10 to-primary/10 border border-[#0077B5]/20 rounded-lg">
               <div className="flex items-center justify-between mb-3">
-                <h4 className="font-medium text-[--foreground]">Generated LinkedIn Message</h4>
+                <h4 className="font-medium text-foreground">Generated LinkedIn Message</h4>
                 <div className="flex gap-2">
                   <Button
                     size="sm"
@@ -342,8 +342,8 @@ Best regards,
                   </Button>
                 </div>
               </div>
-              <div className="bg-[--background]/50 p-3 rounded border border-[--primary]/20">
-                <pre className="text-sm text-[--foreground] whitespace-pre-wrap font-sans">{generatedLinkedinMessage}</pre>
+              <div className="bg-background/50 p-3 rounded border border-primary/20">
+                <pre className="text-sm text-foreground whitespace-pre-wrap font-sans">{generatedLinkedinMessage}</pre>
               </div>
             </div>
           )}
@@ -351,19 +351,19 @@ Best regards,
       </Card>
 
       {/* Pro Tips */}
-      <Card className="backdrop-blur-xl bg-gradient-to-br from-[--background]/80 to-[--card]/90 border border-[--primary]/20">
+      <Card className="backdrop-blur-xl bg-gradient-to-br from-background/80 to-card/90 border border-primary/20">
         <CardContent className="p-6">
           <div className="flex items-center gap-2 mb-4">
-            <AlertCircle className="w-5 h-5 text-[--accent]" />
-            <h3 className="font-semibold text-[--foreground]">Networking Best Practices</h3>
+            <AlertCircle className="w-5 h-5 text-highlight" />
+            <h3 className="font-semibold text-foreground">Networking Best Practices</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-medium text-[--foreground] mb-2 flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[--accent]" />
+              <h4 className="font-medium text-foreground mb-2 flex items-center gap-2">
+                <Mail className="w-4 h-4 text-highlight" />
                 Cold Email Tips
               </h4>
-              <ul className="text-sm text-[--muted-foreground] space-y-1">
+              <ul className="text-sm text-muted-foreground space-y-1">
                 <li>• Keep emails under 150 words</li>
                 <li>• Personalize with company research</li>
                 <li>• Include a clear call-to-action</li>
@@ -372,11 +372,11 @@ Best regards,
               </ul>
             </div>
             <div>
-              <h4 className="font-medium text-[--foreground] mb-2 flex items-center gap-2">
+              <h4 className="font-medium text-foreground mb-2 flex items-center gap-2">
                 <Linkedin className="w-4 h-4 text-[#0077B5]" />
                 LinkedIn Tips
               </h4>
-              <ul className="text-sm text-[--muted-foreground] space-y-1">
+              <ul className="text-sm text-muted-foreground space-y-1">
                 <li>• Keep messages concise and friendly</li>
                 <li>• Mention mutual connections if any</li>
                 <li>• Be specific about what you want</li>

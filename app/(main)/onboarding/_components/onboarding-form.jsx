@@ -78,13 +78,13 @@ const OnboardingForm = ({ industries }) => {
   const watchIndustry = watch("industry");
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#141414] to-black px-4">
-      <Card className="w-full max-w-2xl rounded-2xl shadow-xl bg-[#1a1a1a] border border-neutral-800">
+    <div className="flex items-center justify-center min-h-[70vh] py-6">
+      <Card className="w-full max-w-2xl surface-panel">
         <CardHeader>
-          <CardTitle className="text-3xl font-bold bg-gradient-to-r from-sky-400 to-blue-600 text-transparent bg-clip-text">
+          <CardTitle className="text-3xl font-bold text-gradient-brand">
             Complete Your Profile
           </CardTitle>
-          <CardDescription className="text-neutral-400">
+          <CardDescription className="text-muted-foreground">
             Select your industry to get personalized career insights and recommendations.
           </CardDescription>
         </CardHeader>
@@ -103,7 +103,7 @@ const OnboardingForm = ({ industries }) => {
                   setValue("subIndustry", "");
                 }}
               >
-                <SelectTrigger id="industry" className="w-full bg-neutral-900 border border-neutral-700 hover:border-blue-500 transition">
+                <SelectTrigger id="industry" className="w-full bg-card border border-border hover:border-primary transition">
                   <SelectValue placeholder="Select an industry" />
                 </SelectTrigger>
                 <SelectContent>
@@ -118,7 +118,7 @@ const OnboardingForm = ({ industries }) => {
                 </SelectContent>
               </Select>
               {errors.industry && (
-                <p className="text-sm text-red-500">{errors.industry.message}</p>
+                <p className="text-sm text-destructive">{errors.industry.message}</p>
               )}
             </div>
 
@@ -129,7 +129,7 @@ const OnboardingForm = ({ industries }) => {
                 <Select
                   onValueChange={(value) => setValue("subIndustry", value)}
                 >
-                  <SelectTrigger id="subIndustry" className="w-full bg-neutral-900 border border-neutral-700 hover:border-blue-500 transition">
+                  <SelectTrigger id="subIndustry" className="w-full bg-card border border-border hover:border-primary transition">
                     <SelectValue placeholder="Select your specialization" />
                   </SelectTrigger>
                   <SelectContent>
@@ -144,7 +144,7 @@ const OnboardingForm = ({ industries }) => {
                   </SelectContent>
                 </Select>
                 {errors.subIndustry && (
-                  <p className="text-sm text-red-500">
+                  <p className="text-sm text-destructive">
                     {errors.subIndustry.message}
                   </p>
                 )}
@@ -159,12 +159,12 @@ const OnboardingForm = ({ industries }) => {
                 type="number"
                 min="0"
                 max="50"
-                className="bg-neutral-900 border border-neutral-700 hover:border-blue-500 transition"
+                className="bg-card border border-border hover:border-primary transition"
                 placeholder="Enter years of experience"
                 {...register("experience")}
               />
               {errors.experience && (
-                <p className="text-sm text-red-500">
+                <p className="text-sm text-destructive">
                   {errors.experience.message}
                 </p>
               )}
@@ -175,7 +175,7 @@ const OnboardingForm = ({ industries }) => {
               <Label htmlFor="skills">Skills</Label>
               <Input
                 id="skills"
-                className="bg-neutral-900 border border-neutral-700 hover:border-blue-500 transition"
+                className="bg-card border border-border hover:border-primary transition"
                 placeholder="e.g., Python, JavaScript, Project Management"
                 {...register("skills")}
               />
@@ -183,7 +183,7 @@ const OnboardingForm = ({ industries }) => {
                 Separate multiple skills with commas
               </p>
               {errors.skills && (
-                <p className="text-sm text-red-500">{errors.skills.message}</p>
+                <p className="text-sm text-destructive">{errors.skills.message}</p>
               )}
             </div>
 
@@ -192,19 +192,19 @@ const OnboardingForm = ({ industries }) => {
               <Label htmlFor="bio">Professional Bio</Label>
               <Textarea
                 id="bio"
-                className="h-32 bg-neutral-900 border border-neutral-700 hover:border-blue-500 transition"
+                className="h-32 bg-card border border-border hover:border-primary transition"
                 placeholder="Tell us about your professional background..."
                 {...register("bio")}
               />
               {errors.bio && (
-                <p className="text-sm text-red-500">{errors.bio.message}</p>
+                <p className="text-sm text-destructive">{errors.bio.message}</p>
               )}
             </div>
 
             {/* Submit Button */}
             <Button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold tracking-wide"
+              className="w-full btn-brand h-11 rounded-full tracking-wide"
               disabled={updateLoading}
             >
               {updateLoading ? (

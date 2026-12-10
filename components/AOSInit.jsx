@@ -6,7 +6,8 @@ export default function AOSInit() {
   useEffect(() => {
     import("aos").then((AOS) => {
       AOS.init({
-        duration: 900,
+        duration: 600,
+        offset: 40,
         once: true,
         easing: "ease-out-cubic",
       });

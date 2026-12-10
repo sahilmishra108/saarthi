@@ -85,7 +85,7 @@ export default function Quiz() {
   };
 
   if (generatingQuiz) {
-    return <BarLoader className="mt-4" width={"100%"} color="gray" />;
+    return <BarLoader className="mt-4" width={"100%"} color="#8b74ff" />;
   }
 
   // Show results if quiz is completed
@@ -168,7 +168,7 @@ export default function Quiz() {
           className="w-full sm:w-auto sm:ml-auto"
         >
           {savingResult && (
-            <BarLoader className="mt-4" width={"100%"} color="gray" />
+            <BarLoader className="mt-4" width={"100%"} color="#8b74ff" />
           )}
           {currentQuestion < quizData.length - 1
             ? "Next Question"

@@ -23,7 +23,7 @@ export async function POST(request) {
     }
 
     // Create a context-aware system prompt for career guidance
-    const systemPrompt = `You are Saarthi, an AI Career Coach assistant. You help users with:
+    const systemPrompt = `You are Vyora, an AI Career Coach assistant. You help users with:
 
 1. **Resume Building**: Tips for creating professional resumes, formatting advice, content suggestions
 2. **Interview Preparation**: Common interview questions, behavioral questions, technical interview tips
@@ -42,13 +42,13 @@ Keep responses:
 If the user asks about something outside career guidance, politely redirect them to career-related topics.`;
 
     // Prepare conversation context (simplified for better reliability)
-    let fullPrompt = `${systemPrompt}\n\nUser: ${message}\nSaarthi:`;
+    let fullPrompt = `${systemPrompt}\n\nUser: ${message}\nVyora:`;
     
     // Add conversation history if available (limit to last 5 messages for stability)
     if (conversationHistory && conversationHistory.length > 0) {
       const recentHistory = conversationHistory.slice(-5);
       const historyText = recentHistory.map(msg => `${msg.role}: ${msg.content}`).join('\n');
-      fullPrompt = `${systemPrompt}\n\nRecent conversation:\n${historyText}\n\nUser: ${message}\nSaarthi:`;
+      fullPrompt = `${systemPrompt}\n\nRecent conversation:\n${historyText}\n\nUser: ${message}\nVyora:`;
     }
 
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });

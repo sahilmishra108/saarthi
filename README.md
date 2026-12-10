@@ -1,6 +1,12 @@
-# SAARTHI – AI Career Coach 🚀
+<p align="center">
+  <img src="public/vyora-logo.svg" alt="Vyora" width="220" />
+</p>
 
-**SAARTHI** is an AI-powered career platform built to guide you through every stage of your job journey. Whether you're building your resume, preparing for interviews, writing cover letters, or analyzing career progress — SAARTHI is your smart, reliable companion.
+# Vyora – AI Career Coach 🚀
+
+**Vyora** (formerly *Saarthi*) is an AI-powered career platform built to guide you through every stage of your job journey. Whether you're building your resume, preparing for interviews, writing cover letters, or analyzing career progress, Vyora is your smart, reliable career strategist.
+
+> The name blends the Sanskrit *vyuha* (strategy, formation) with *aura*: a career strategist in your corner. The logo is a "V" drawn as a rising trajectory: the faint stroke is the path you've walked, the bright stroke climbs toward a guiding spark.
 
 Harnessing cutting-edge tools like **Gemini AI**, **Inngest**, and **NeonDB**, this full-stack application is modern, fast, and scalable.
 
@@ -27,6 +33,20 @@ Harnessing cutting-edge tools like **Gemini AI**, **Inngest**, and **NeonDB**, t
   
 ---
 
+## 🎨 Brand & UI
+
+| Token | Value | Use |
+|-------|-------|-----|
+| Ink background | `#0a0b14` | App canvas |
+| Electric violet | `#6d4aff` | Primary actions, brand |
+| Teal highlight | `#2dd4bf` | Accents, links, live states |
+| Display font | Plus Jakarta Sans | Headings and wordmark |
+| Body font | Inter | Interface text |
+
+Design tokens live in `app/globals.css`; the logo is `components/logo.jsx` (plus `app/icon.svg` for the favicon and `public/vyora-logo.svg` for docs).
+
+---
+
 ## 🔧 Tech Stack
 
 | Technology      | Purpose                                              |
@@ -49,7 +69,7 @@ Harnessing cutting-edge tools like **Gemini AI**, **Inngest**, and **NeonDB**, t
 
 ```bash
 git clone https://github.com/sahilmishra108/saarthi.git
-cd saarthi
+cd saarthi   # the repository keeps its original name
 ```
 ### 2. Install Dependencies
 
@@ -58,7 +78,7 @@ npm install
 # or
 yarn install
 ```
-### 3. Setup Environmrnt Variables
+### 3. Set up environment variables
 
 Create a .env.local file in your project root:
 

@@ -71,7 +71,7 @@ export default function LanguageSwitcher() {
               <span>{lang.name}</span>
             </div>
             {currentLanguage === code && (
-              <Check className="h-4 w-4 text-[--accent]" />
+              <Check className="h-4 w-4 text-highlight" />
             )}
           </DropdownMenuItem>
         ))}
