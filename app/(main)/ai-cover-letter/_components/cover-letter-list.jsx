@@ -157,7 +157,7 @@ export default function CoverLetterList({ coverLetters }) {
           <CardHeader>
             <div className="flex items-start justify-between">
               <div>
-                <CardTitle className="text-xl gradient-title">
+                <CardTitle className="text-lg font-display text-foreground group-hover:text-brand-soft">
                   {letter.jobTitle} at {letter.companyName}
                 </CardTitle>
                 <CardDescription>

@@ -35,7 +35,7 @@ export default function PerformanceChart({ assessments }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="gradient-title text-3xl md:text-4xl">
+        <CardTitle className="text-xl sm:text-2xl font-display text-foreground">
           Performance Trend
         </CardTitle>
         <CardDescription>Your quiz scores over time</CardDescription>
@@ -44,14 +44,20 @@ export default function PerformanceChart({ assessments }) {
         <div className="h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="date" />
-              <YAxis domain={[0, 100]} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#252840" vertical={false} />
+              <defs>
+                <linearGradient id="scoreLine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#8b74ff" />
+                  <stop offset="100%" stopColor="#2dd4bf" />
+                </linearGradient>
+              </defs>
+              <XAxis dataKey="date" stroke="#9b9eb8" fontSize={12} tickLine={false} axisLine={{ stroke: "#252840" }} />
+              <YAxis domain={[0, 100]} stroke="#9b9eb8" fontSize={12} tickLine={false} axisLine={false} />
               <Tooltip
                 content={({ active, payload }) => {
                   if (active && payload?.length) {
                     return (
-                      <div className="bg-background border rounded-lg p-2 shadow-md">
+                      <div className="bg-popover border border-border rounded-xl p-3 shadow-xl">
                         <p className="text-sm font-medium">
                           Score: {payload[0].value}%
                         </p>
@@ -67,8 +73,10 @@ export default function PerformanceChart({ assessments }) {
               <Line
                 type="monotone"
                 dataKey="score"
-                stroke="hsl(var(--primary))"
-                strokeWidth={2}
+                stroke="url(#scoreLine)"
+                strokeWidth={3}
+                dot={{ r: 4, fill: "#0a0b14", stroke: "#8b74ff", strokeWidth: 2 }}
+                activeDot={{ r: 6, fill: "#2dd4bf", stroke: "#0a0b14", strokeWidth: 2 }}
               />
             </LineChart>
           </ResponsiveContainer>

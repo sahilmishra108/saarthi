@@ -88,7 +88,7 @@ export default function CoverLetterPreview({ content }) {
         <Button 
           onClick={handleDownload} 
           disabled={isGenerating}
-          className="bg-[--accent] text-[--primary] hover:bg-[--primary-foreground] shadow-lg hover:shadow-[0_0_20px_0_rgba(255,215,0,0.25)] transition-all duration-300"
+          className="btn-brand shadow-lg hover:shadow-[0_0_20px_0_rgba(124,92,255,0.25)] transition-all duration-300"
         >
           {isGenerating ? (
             <>
