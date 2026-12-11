@@ -5,7 +5,7 @@
 <h1 align="center">Vyora – AI Career Coach</h1>
 
 <p align="center">
-  Resumes, cover letters, interview practice and industry insights, powered by Gemini AI.
+  Resumes, cover letters, interview practice and industry insights, powered by Groq or Mistral AI.
 </p>
 
 ---
@@ -40,7 +40,7 @@ The name blends the Sanskrit *vyuha* (strategy, formation) with *aura*: a career
 | **React 19** | UI |
 | **Tailwind CSS v4 + shadcn/ui** | Styling and components |
 | **Clerk** | Authentication |
-| **Google Gemini** | AI generation |
+| **Groq / Mistral** | AI generation (OpenAI-compatible chat API, see `lib/ai.js`) |
 | **Prisma + Neon Postgres** | Database |
 | **Inngest** | Scheduled background jobs (industry insights) |
 | **Recharts** | Charts |
@@ -76,8 +76,10 @@ NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
 NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/onboarding
 NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/onboarding
 
-# Google Gemini
-GEMINI_API_KEY=...
+# AI provider: set one of these (Groq is used if both are set)
+GROQ_API_KEY=...        # https://console.groq.com/keys
+MISTRAL_API_KEY=...     # https://console.mistral.ai/api-keys
+# Optional: AI_PROVIDER=groq|mistral, AI_MODEL=<model id>
 
 # Inngest (production only)
 INNGEST_EVENT_KEY=...
@@ -121,7 +123,7 @@ After the first deploy:
 
 ```
 app/          Routes (landing, dashboard, resume, interview, cover letters, job tracker, API)
-actions/      Server actions (Gemini calls, database reads and writes)
+actions/      Server actions (AI calls, database reads and writes)
 components/   Shared UI, including the logo and shadcn/ui components
 lib/          Prisma client, Inngest functions, helpers, translations
 prisma/       Database schema and migrations

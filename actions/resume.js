@@ -2,12 +2,8 @@
 
 import { db } from "@/lib/prisma";
 import { auth, currentUser } from "@clerk/nextjs/server"; // ✅ Use currentUser for safer access
-import { GoogleGenerativeAI } from "@google/generative-ai";
-import { GEMINI_MODEL } from "@/lib/gemini-model";
+import { model } from "@/lib/ai";
 import { revalidatePath } from "next/cache";
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: GEMINI_MODEL });
 
 async function getOrCreateUser(userId) {
   let user = await db.user.findUnique({

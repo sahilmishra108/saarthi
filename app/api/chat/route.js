@@ -1,15 +1,12 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
-import { GEMINI_MODEL } from "@/lib/gemini-model";
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+import { generateText } from "@/lib/ai";
 
 export async function POST(request) {
   try {
     console.log("Chat API called");
     
     // Check if API key is available
-    if (!process.env.GEMINI_API_KEY) {
-      console.error("GEMINI_API_KEY not found in environment variables");
+    if (!process.env.GROQ_API_KEY && !process.env.MISTRAL_API_KEY) {
+      console.error("GROQ_API_KEY / MISTRAL_API_KEY not found in environment variables");
       return Response.json(
         { error: "API key not configured. Please check your environment variables." },
         { status: 500 }
@@ -42,22 +39,15 @@ Keep responses:
 
 If the user asks about something outside career guidance, politely redirect them to career-related topics.`;
 
-    // Prepare conversation context (simplified for better reliability)
-    let fullPrompt = `${systemPrompt}\n\nUser: ${message}\nVyora:`;
-    
-    // Add conversation history if available (limit to last 5 messages for stability)
+    // Include the last few messages so follow-up questions have context
+    let userPrompt = message;
     if (conversationHistory && conversationHistory.length > 0) {
       const recentHistory = conversationHistory.slice(-5);
       const historyText = recentHistory.map(msg => `${msg.role}: ${msg.content}`).join('\n');
-      fullPrompt = `${systemPrompt}\n\nRecent conversation:\n${historyText}\n\nUser: ${message}\nVyora:`;
+      userPrompt = `Recent conversation:\n${historyText}\n\nUser: ${message}`;
     }
 
-    const model = genAI.getGenerativeModel({ model: GEMINI_MODEL });
-
-    console.log("Generating response with Gemini...");
-    const result = await model.generateContent(fullPrompt);
-    const response = await result.response;
-    const text = response.text();
+    const text = await generateText(userPrompt, { system: systemPrompt });
     console.log("Generated response:", text.substring(0, 100) + "...");
 
     return Response.json({
