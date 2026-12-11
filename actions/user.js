@@ -1,8 +1,7 @@
 "use server";
 
 import { db } from "@/lib/prisma";
-import { auth } from "@clerk/nextjs/server";
-import { clerkClient } from "@clerk/clerk-sdk-node";
+import { auth, clerkClient } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { generateAIInsights } from "./dashboard";
 
@@ -37,7 +36,7 @@ export async function updateUser(data) {
     console.warn("User not found for clerkUserId:", userId);
     console.info("Creating new user record...");
 
-    const clerkUser = await clerkClient.users.getUser(userId);
+    const clerkUser = await (await clerkClient()).users.getUser(userId);
 
     user = await db.user.create({
       data: {
