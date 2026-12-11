@@ -79,7 +79,7 @@ NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/onboarding
 # AI provider: set one of these (Groq is used if both are set)
 GROQ_API_KEY=...        # https://console.groq.com/keys
 MISTRAL_API_KEY=...     # https://console.mistral.ai/api-keys
-# Optional: AI_PROVIDER=groq|mistral, AI_MODEL=<model id>
+# Optional: AI_PROVIDER=groq|mistral, AI_MODEL=<model id> (otherwise the best available model is picked automatically)
 
 # Inngest (production only)
 INNGEST_EVENT_KEY=...
