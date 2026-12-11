@@ -44,7 +44,7 @@ The name blends the Sanskrit *vyuha* (strategy, formation) with *aura*: a career
 | **Prisma + Neon Postgres** | Database |
 | **Inngest** | Scheduled background jobs (industry insights) |
 | **Recharts** | Charts |
-| **Render** | Hosting |
+| **Vercel** | Hosting |
 
 ---
 
@@ -100,28 +100,20 @@ Open http://localhost:3000.
 
 ---
 
-## Deploying to Render
+## Deploying to Vercel
 
-The repository includes a [`render.yaml`](render.yaml) blueprint.
+**Live:** https://saarthi-ze3m.vercel.app
 
 1. Push your code to GitHub.
-2. In the [Render dashboard](https://dashboard.render.com), choose **New → Blueprint** and select this repository. (Or create a **Web Service** by hand with the settings below.)
-3. Enter the environment variables listed above when Render asks for them.
-4. Deploy. Render redeploys automatically on every push to `master`.
-
-| Setting | Value |
-|---------|-------|
-| Runtime | Node |
-| Build command | `npm install && npx prisma migrate deploy && npm run build` |
-| Start command | `npm start` |
-| Node version | `NODE_VERSION=20` |
+2. In [Vercel](https://vercel.com/new), import this repository. Vercel detects Next.js automatically.
+3. Under **Settings → Environment Variables**, add the variables listed above.
+4. Deploy. Vercel redeploys automatically on every push to `master`, and creates a preview for every pull request.
 
 After the first deploy:
 
-- Add your Render URL (e.g. `https://vyora.onrender.com`) to the allowed origins in Clerk.
-- In Inngest, sync the app at `https://<your-app>.onrender.com/api/inngest`.
-
-> On Render's free plan the service sleeps after 15 minutes of inactivity, so the first request after a pause takes a little longer.
+- Add your Vercel domain to the allowed origins in Clerk.
+- In Inngest, sync the app at `https://<your-app>.vercel.app/api/inngest`.
+- Run `npx prisma migrate deploy` against your production database whenever the schema changes.
 
 ---
 
