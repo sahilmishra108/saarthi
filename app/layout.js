@@ -1,4 +1,4 @@
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
@@ -8,10 +8,16 @@ import { dark } from "@clerk/themes";
 import { Toaster } from "sonner";
 import Chatbot from "@/components/chatbot";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans-family", display: "swap" });
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+// Fonts are bundled locally so builds never depend on reaching Google Fonts.
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  variable: "--font-sans-family",
+  display: "swap",
+});
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-latin.woff2",
+  weight: "200 800",
   variable: "--font-display-family",
   display: "swap",
 });
