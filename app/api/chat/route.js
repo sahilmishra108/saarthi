@@ -1,4 +1,5 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GEMINI_MODEL } from "@/lib/gemini-model";
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
@@ -51,7 +52,7 @@ If the user asks about something outside career guidance, politely redirect them
       fullPrompt = `${systemPrompt}\n\nRecent conversation:\n${historyText}\n\nUser: ${message}\nVyora:`;
     }
 
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: GEMINI_MODEL });
 
     console.log("Generating response with Gemini...");
     const result = await model.generateContent(fullPrompt);
