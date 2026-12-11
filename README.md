@@ -2,153 +2,157 @@
   <img src="public/vyora-logo.svg" alt="Vyora" width="220" />
 </p>
 
-# Vyora – AI Career Coach 🚀
+<h1 align="center">Vyora – AI Career Coach</h1>
 
-**Vyora** (formerly *Saarthi*) is an AI-powered career platform built to guide you through every stage of your job journey. Whether you're building your resume, preparing for interviews, writing cover letters, or analyzing career progress, Vyora is your smart, reliable career strategist.
-
-> The name blends the Sanskrit *vyuha* (strategy, formation) with *aura*: a career strategist in your corner. The logo is a "V" drawn as a rising trajectory: the faint stroke is the path you've walked, the bright stroke climbs toward a guiding spark.
-
-Harnessing cutting-edge tools like **Gemini AI**, **Inngest**, and **NeonDB**, this full-stack application is modern, fast, and scalable.
+<p align="center">
+  Resumes, cover letters, interview practice and industry insights, powered by Gemini AI.
+</p>
 
 ---
 
-## 🧠 Features
+**Vyora** (formerly *Saarthi*) is a full-stack AI career platform that helps you through every stage of a job search: build an ATS-friendly resume, write targeted cover letters, practise interviews with instant feedback, track applications, and follow salary and hiring trends in your industry.
 
-- ✅ **AI Resume Builder** – Auto-generate ATS-friendly resumes with suggestions.
-  ![Screenshot 2025-07-06 004242](https://github.com/user-attachments/assets/0cc022e3-9c21-4721-8ae9-0aa8191d1f54)
-
-- ✅ **Smart Interview Coach** – Practice interviews & get feedback via Gemini AI.
-  ![Screenshot 2025-07-06 004323](https://github.com/user-attachments/assets/564c58a1-50fe-4e31-9b64-6b56d543b398)
-
-- ✅ **Cover Letter Assistant** – Generate targeted cover letters with ease.
-  ![Screenshot 2025-07-06 004303](https://github.com/user-attachments/assets/2f2dde21-2643-4f3c-9bf1-d0c794d546f2)
-
-- ✅ **Industry Insights** – AI-curated market trends, salaries & job roles.
- ![Screenshot 2025-07-06 004343](https://github.com/user-attachments/assets/9643b5e0-382b-4854-91c6-f1e12438dc97)
-
-- ✅ **Authentication & Roles** – Managed via Clerk.
- ![Screenshot 2025-07-06 014929](https://github.com/user-attachments/assets/94baa34d-c783-4106-8761-7470cef33d18)
-
-  
-  
----
-
-## 🎨 Brand & UI
-
-| Token | Value | Use |
-|-------|-------|-----|
-| Ink background | `#0a0b14` | App canvas |
-| Electric violet | `#6d4aff` | Primary actions, brand |
-| Teal highlight | `#2dd4bf` | Accents, links, live states |
-| Display font | Plus Jakarta Sans | Headings and wordmark |
-| Body font | Inter | Interface text |
-
-Design tokens live in `app/globals.css`; the logo is `components/logo.jsx` (plus `app/icon.svg` for the favicon and `public/vyora-logo.svg` for docs).
+The name blends the Sanskrit *vyuha* (strategy, formation) with *aura*: a career strategist in your corner. The logo is a "V" drawn as a rising trajectory, climbing toward a guiding spark.
 
 ---
 
-## 🔧 Tech Stack
+## Features
 
-| Technology      | Purpose                                              |
-|-----------------|------------------------------------------------------|
-| **Next.js**     | App framework (React + SSR/ISR)                      |
-| **Tailwind CSS**| Utility-first styling                                |
-| **ShadCN UI**   | Accessible & stylish component library               |
-| **Clerk**       | Authentication & user session management             |
-| **Gemini AI**   | Google GenAI for smart resume & interview features   |
-| **Inngest**     | Event-driven workflows & background jobs             |
-| **Neon DB**     | Scalable, serverless Postgres with branching support |
-| **Prisma ORM**  | Type-safe database access                            |
-| **Vercel**      | Cloud hosting & serverless deployment                |
+| Feature | What it does |
+|---------|--------------|
+| **AI Resume Builder** | Write and polish an ATS-friendly resume with AI suggestions, then export it as a PDF. |
+| **Cover Letter Assistant** | Generate a cover letter tailored to a specific company and job description. |
+| **Interview Coach** | Take AI-generated quizzes and mock interviews for your role, with feedback and a performance trend. |
+| **Industry Insights** | Salary ranges, demand, growth and key skills for your industry, refreshed weekly in the background. |
+| **Job Tracker** | Keep every application and its status in one place. |
+| **AI Chat Assistant** | Ask career questions anytime. |
+| **Resume Parsing** | Upload a PDF or Word resume and Vyora reads it for you. |
+| **Multi-language UI** | English, Hindi and Spanish. |
+| **Secure Accounts** | Sign-in and sessions handled by Clerk. |
 
 ---
 
-## 🚀 Getting Started
+## Tech Stack
 
-### 1. Clone the repository
+| Technology | Purpose |
+|------------|---------|
+| **Next.js 15** (App Router) | Framework, server actions, API routes |
+| **React 19** | UI |
+| **Tailwind CSS v4 + shadcn/ui** | Styling and components |
+| **Clerk** | Authentication |
+| **Google Gemini** | AI generation |
+| **Prisma + Neon Postgres** | Database |
+| **Inngest** | Scheduled background jobs (industry insights) |
+| **Recharts** | Charts |
+| **Render** | Hosting |
+
+---
+
+## Getting Started
+
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/sahilmishra108/saarthi.git
-cd saarthi   # the repository keeps its original name
+cd saarthi
+npm install
 ```
-### 2. Install Dependencies
+
+`npm install` also runs `prisma generate`.
+
+### 2. Environment variables
+
+Create a `.env` file in the project root:
+
+```env
+# Database (Neon or any Postgres)
+DATABASE_URL=postgresql://user:password@host/db?sslmode=require
+
+# Clerk
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_...
+CLERK_SECRET_KEY=sk_...
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/onboarding
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/onboarding
+
+# Google Gemini
+GEMINI_API_KEY=...
+
+# Inngest (production only)
+INNGEST_EVENT_KEY=...
+INNGEST_SIGNING_KEY=...
+```
+
+### 3. Set up the database
 
 ```bash
-npm install
-# or
-yarn install
+npx prisma migrate deploy
 ```
-### 3. Set up environment variables
 
-Create a .env.local file in your project root:
-
-DATABASE_URL – your Neon Postgres database connection string
-
-CLERK_PUBLISHABLE_KEY – your Clerk frontend (public) API key
-
-CLERK_SECRET_KEY – your Clerk backend (secret) API key
-
-NEXT_PUBLIC_CLERK_FRONTEND_API – Clerk frontend API for Next.js integration
-
-GEMINI_API_KEY – your Gemini (Google AI) API key
-
-INNGEST_EVENT_KEY – your Inngest event/key token for background jobs
-
-NEXT_PUBLIC_APP_URL – your app’s base URL (e.g., http://localhost:3000 or production domain)
-
-### 4. Run Local Development Server
+### 4. Run it
 
 ```bash
 npm run dev
-# or
-yarn dev
 ```
-Open your browser at: http://localhost:3000
+
+Open http://localhost:3000.
 
 ---
 
-## ☁️ Deployment
+## Deploying to Render
 
-Deployed on: Vercel (https://saarthi-ze3m.vercel.app/)
+The repository includes a [`render.yaml`](render.yaml) blueprint.
 
-📤 Push your code to GitHub – Make sure your latest changes are committed and pushed.
+1. Push your code to GitHub.
+2. In the [Render dashboard](https://dashboard.render.com), choose **New → Blueprint** and select this repository. (Or create a **Web Service** by hand with the settings below.)
+3. Enter the environment variables listed above when Render asks for them.
+4. Deploy. Render redeploys automatically on every push to `master`.
 
-🔗 Import your repository on Vercel – Go to vercel.com and connect your GitHub repo.
+| Setting | Value |
+|---------|-------|
+| Runtime | Node |
+| Build command | `npm install && npx prisma migrate deploy && npm run build` |
+| Start command | `npm start` |
+| Node version | `NODE_VERSION=20` |
 
-🔐 Set environment variables in the Vercel dashboard – Match your .env.local file.
+After the first deploy:
 
-✅ Deploy and go live! 🎉 – Vercel will automatically build and host your app.
+- Add your Render URL (e.g. `https://vyora.onrender.com`) to the allowed origins in Clerk.
+- In Inngest, sync the app at `https://<your-app>.onrender.com/api/inngest`.
+
+> On Render's free plan the service sleeps after 15 minutes of inactivity, so the first request after a pause takes a little longer.
 
 ---
 
-## 📈 Roadmap
-📄 PDF Resume Export – Allow users to download resumes as polished PDF files
+## Project Structure
 
-🧠 AI-Powered Career Gap Analysis – Recommend learning paths based on job goals and skill gaps
+```
+app/          Routes (landing, dashboard, resume, interview, cover letters, job tracker, API)
+actions/      Server actions (Gemini calls, database reads and writes)
+components/   Shared UI, including the logo and shadcn/ui components
+lib/          Prisma client, Inngest functions, helpers, translations
+prisma/       Database schema and migrations
+public/       Static assets
+```
 
-🌐 Multi-language Support – Enable multilingual UI for global users
+---
 
-🔍 Job Board Integration – Pull real-time jobs from Indeed, LinkedIn, etc.
+## Roadmap
 
-📊 Admin Dashboard for Insights – Monitor user stats, trends, and system usage
+- AI career-gap analysis with learning paths
+- Job board integration (LinkedIn, Indeed)
+- Admin dashboard for usage and trends
 
+---
 
+## Contact
 
- ---
+**Sahil Mishra**
 
-## 📬 Contact
-Creator: SAHIL MISHRA
+- Email: sahilvatsa959@gmail.com
+- LinkedIn: https://www.linkedin.com/in/sahil-mishra-b54b59257
 
-📧 Email: sahilvatsa959@gmail.com
+---
 
-🔗 LinkedIn: https://www.linkedin.com/in/sahil-mishra-b54b59257
-
-
-
-
-
-
-
-
-
-
+Released under the [MIT License](LICENSE).
